@@ -1,15 +1,16 @@
 class Solution {
     public List<List<Integer>> subsets(int[] nums) {
         List<List<Integer>> result = new ArrayList<>();
-        backtrack(0,new ArrayList<>(),nums,result);
-       return result;
+        List<Integer> current = new ArrayList<>();
+        backtrack(current,nums,result,0);
+        return result; 
     }
-    private void backtrack(int start,List<Integer> current,int[] nums,List<List<Integer>> result){
-           result.add(new ArrayList<>(current));
-           for(int i=start;i<nums.length;i++){
+     private void backtrack(List<Integer> current, int[] nums,List<List<Integer>> result,int index){
+        result.add(new ArrayList<>(current));
+        for(int i=index;i<nums.length;i++){
             current.add(nums[i]);
-            backtrack(i+1,current,nums,result);
+            backtrack(current,nums,result,i+1);
             current.remove(current.size()-1);
-           }
+        }
     }
 }
